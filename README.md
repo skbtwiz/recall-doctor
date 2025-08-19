@@ -91,4 +91,4 @@ Place this as `%USERPROFILE%\bin\recalldoctor.cmd` and add `%USERPROFILE%\bin` t
 - Scoop (portable) and winget (portable) manifests for easy installation.
 
 ## License
-MIT — see `LICENSE`.
+Apache-2.0 — see `LICENSE` and `NOTICE`.

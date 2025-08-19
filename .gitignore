@@ -1,0 +1,24 @@
+# OS
+Thumbs.db
+Desktop.ini
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+*.old
+logs/
+
+# IDE & editor
+.vscode/
+.idea/
+*.code-workspace
+
+# PowerShell transient
+*.psd1.tmp
+*.psm1.tmp
+
+# Node / Python (common but harmless if present)
+node_modules/
+.venv/
+__pycache__/

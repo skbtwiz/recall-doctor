@@ -20,22 +20,27 @@ It checks for required services, policies, security features (ESS, TPM, BitLocke
 
 ## Quick Start
 
-### Run a diagnostic-only pass
+### Interactive diagnostic run (shows report, then prompts A/D/E)
 ```powershell
 pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1
 ```
 
-### Preview what fixes would be applied (no changes)
+### Preview detected fixes only (no changes)
 ```powershell
 pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -DryRun -FixDetected
 ```
 
-### Apply only detected fixes (may require admin)
+### Preview all available fixes (no changes)
+```powershell
+pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -DryRun -ApplyAll
+```
+
+### Apply only detected fixes (non-interactive; may require admin)
 ```powershell
 pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -FixDetected
 ```
 
-### Apply all fixes (non-interactive; no confirmation when used as a parameter)
+### Apply all fixes (non-interactive; no confirmation when used as a parameter; may require admin)
 ```powershell
 pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -ApplyAll
 ```
@@ -81,7 +86,7 @@ Note: The interactive menu option "A" shows a warning and asks for confirmation;
 - Many operations require administrator rights. The tool detects elevation and skips privileged actions when not elevated.
 - `-DryRun` lets you preview actions.
 - For ESS registry modifications, the tool automatically exports related keys before changes and can restore from that backup.
-- Selecting `-ApplyAll` shows a warning; you must confirm before proceeding.
+- Interactive option "A" shows a warning and asks for confirmation; the `-ApplyAll` parameter runs non-interactively without confirmation.
 
 ## Logging
 - A timestamped log is written (by default) under a ProgramData logs directory or your specified `-LogPath`.

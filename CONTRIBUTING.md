@@ -14,7 +14,7 @@ Thanks for your interest in contributing! We welcome issues and pull requests fr
 - Preferred branches:
   - `main` – production-ready
   - `feature/*` – new features
-  - `bugfix/*` – bug fixes
+  - `fix/*` – bug fixes
 - Rebase or merge-main regularly to keep your branch current
 
 ## Commit Messages (Conventional Commits)
@@ -32,7 +32,7 @@ The sign-off line adds this to your commit message:
 ```
 Signed-off-by: Your Name <your.email@example.com>
 ```
-Make sure the name and email match your Git config (`git config user.name`, `git config user.email`).
+> **Note:** Make sure the name and email match your Git config (`git config user.name` and `git config user.email`), and that the email matches the one connected to your GitHub account. You may use a no-reply email from GitHub connected to your account for this purpose. See https://docs.github.com/en/account-and-profile/how-tos/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address
 
 ## Testing Your Changes
 Before opening a PR, please run through these checks:

@@ -2,10 +2,22 @@
 # File:        RecallDoctor.ps1
 # Name:        Recall Doctor
 # Purpose:     Diagnose and fix Windows Recall setup issues on Windows 11.
-# Author:      skbtwiz
+# Author:      Shivam Agarwal
 # Version:     1.0.0
-# License:     MIT
-# Copyright:   (c) 2025 skbtwiz. All rights reserved.
+# License:     Apache-2.0
+# Copyright:   (c) 2025 Shivam Agarwal
+# 
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+# 
+#     http://www.apache.org/licenses/LICENSE-2.0
+# 
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 # Requirements:
 #   - Windows 11 24H2 or later (Build >= 26100)
 #   - PowerShell 7+

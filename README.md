@@ -100,6 +100,22 @@ pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File "<path_to_script>\RecallDo
 ```
 Place this as `%USERPROFILE%\bin\recall-doctor.cmd` and add `%USERPROFILE%\bin` to your PATH.
 
+## Contributing
+We welcome issues and pull requests! For anything non-trivial, please open an issue to discuss the approach before starting.
+
+- **Prereqs**: PowerShell 7+. Use a feature branch (e.g., `feature/short-topic`) from `main`.
+- **Conventional commits**: `type(scope): description`
+  - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+  - Example: `fix(checks): handle missing WbioSrvc gracefully`
+- **DCO sign-off**: Include a Signed-off-by line in each commit (or use `git commit -s`).
+  ```text
+  Signed-off-by: Your Name <your.email@example.com>
+  ```
+- **Before submitting**:
+  - Run a diagnostic pass and (if changing fix logic) a `-DryRun` preview.
+  - No secrets in code/logs; keep changes consistent with Apache-2.0.
+  - Update README if user-visible behavior changes.
+
 ## Distribution (Planned)
 - Scoop (portable) and winget (portable) manifests for easy installation.
 

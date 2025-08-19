@@ -19,35 +19,43 @@ It checks for required services, policies, security features (ESS, TPM, BitLocke
 - Administrator rights for fix operations (diagnostics can run without admin)
 
 ## Quick Start
+
+### Run a diagnostic-only pass
 ```powershell
-# Run a diagnostic-only pass
 pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1
-
-# Preview what fixes would be applied (no changes)
-pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -DryRun -FixDetected
-
-# Apply only detected fixes (may require admin)
-pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -FixDetected
-
-# Apply all fixes (will prompt with warning and confirmation)
-pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -ApplyAll
 ```
 
-## Parameters
+### Preview what fixes would be applied (no changes)
+```powershell
+pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -DryRun -FixDetected
+```
+
+### Apply only detected fixes (may require admin)
+```powershell
+pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -FixDetected
+```
+
+### Apply all fixes (non-interactive; no confirmation when used as a parameter)
+```powershell
+pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -ApplyAll
+```
+Note: The interactive menu option "A" shows a warning and asks for confirmation; the `-ApplyAll` parameter does not.
+
+## Parameters (optional, for automation purposes. Recommend to run without parameters for interactive use)
 - `-ApplyAll`
-  - Apply all available fixes. Prompts with a warning and Y/N confirmation.
+  - Apply all available fixes. When used as a parameter, runs non-interactively without confirmation. The interactive menu option shows a warning and asks for Y/N confirmation.
 - `-FixDetected`
   - Apply only the fixes related to detected problems.
 - `-TryEnableESS`
-  - Offers an advanced registry-based attempt to enable Enhanced Sign-in Security (creates a backup first).
+  - Forces an advanced registry-based attempt to enable Enhanced Sign-in Security (creates a backup first). Requires Administrator rights. Without this flag, the tool prompts interactively; in non-interactive modes (`-ApplyAll`, `-FixDetected`, or `-DryRun`) it auto-declines the attempt.
 - `-DryRun`
   - Do not change system state; prints intended actions.
 - `-NoRestartPrompt`
   - Suppress restart prompts after changes.
 - `-LogPath <path>`
   - Optional custom path for the log file.
-- `-RollbackESSBackup <dir>`
-  - Restore registry from a prior ESS backup made by this tool.
+- `-RollbackESSBackup`
+  - Prompts for a backup folder and restores ESS-related registry keys (expects `lsa.reg` and `policy_settings.reg`).
 - `-NoBanner`
   - Skip the startup banner (useful for automation/logs).
 - `-Color <auto|always|never>`
@@ -83,9 +91,9 @@ pwsh -NoLogo -NoProfile -File .\RecallDoctor.ps1 -ApplyAll
 For a standalone CLI feel without packaging, add a simple .cmd shim to your PATH:
 ```bat
 @echo off
-pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File "C:\Users\shiva\CascadeProjects\recalldoctor\RecallDoctor.ps1" %*
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File "<path_to_script>\RecallDoctor.ps1" %*
 ```
-Place this as `%USERPROFILE%\bin\recalldoctor.cmd` and add `%USERPROFILE%\bin` to your PATH.
+Place this as `%USERPROFILE%\bin\recall-doctor.cmd` and add `%USERPROFILE%\bin` to your PATH.
 
 ## Distribution (Planned)
 - Scoop (portable) and winget (portable) manifests for easy installation.
